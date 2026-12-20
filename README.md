@@ -39,7 +39,7 @@
 
 | 源管理 | 播放设置 |
 | --- | --- |
-| ![](https://cdn.jsdelivr.net/gh/zhugehang888888-sudo/migu_video@main/docs/screenshots/05-sources.png) | ![](https://cdn.jsdelivr.net/gh/zhugehang888888-sudo/migu_video@main/docs/screenshots/06-playback.png) |
+| ![](https://cdn.jsdelivr.net/gh/zhugehang888888-sudo/migu_video@main/docs/screenshots/05-sources.png?v=2) | ![](https://cdn.jsdelivr.net/gh/zhugehang888888-sudo/migu_video@main/docs/screenshots/06-playback.png) |
 
 | EPG 管理 |
 | --- |
