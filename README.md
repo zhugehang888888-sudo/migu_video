@@ -8,7 +8,7 @@
 
 > 本仓库**只提供 Docker 镜像**，不公开源码。镜像基于原 IPTV 项目深度定制，重新设计管理后台、修复播放与导入问题，并针对国产 NAS（飞牛 / 群晖等）做了导入加速优化。
 
-- 镜像版本：`1688-v1.2.5`（后台版本 v1.2.4 · 精简版）
+- 镜像版本：`1688-v1.2.6`（后台版本 v1.2.6 · 修复源联动）
 - 服务端口：`1688`
 - 管理后台：`http://<你的IP>:1688/admin`
 - 默认账号密码：`admin` / `admin123`（**登录后请立即修改**）
@@ -17,9 +17,9 @@
 
 - **会话登录**：后台采用 `/admin` 会话登录，地址栏不带密码；账号不预填、密码支持小眼睛显隐，登录态用 HttpOnly Cookie 保存，更安全。
 - **总览面板**：服务状态、频道总数、分组数量、最近更新一目了然。
-- **频道管理**：479+ 频道统一列表，支持在线播放、编辑、单频道隐藏/恢复。
+- **频道管理**：500+ 频道统一列表，支持在线播放、编辑、单频道隐藏/恢复。
 - **节目分类**：按分组归类展示，支持分组置顶、排序、改名、整组隐藏，眼睛图标一键切换显示状态。
-- **源管理**：咪咕内置源 + 自定义第三方源（M3U / M3U8 订阅地址或文件内容导入），支持编辑、解析、启停，源分组自动同步到频道与节目分类。
+- **源管理**：咪咕内置源 + 自定义第三方源（M3U / M3U8 订阅地址或文件内容导入），支持编辑、解析、启停，源分组自动同步到频道与节目分类。添加/删除/禁用/启用第三方源只影响该源自身，咪咕源始终独立显示；禁用源即节目直接移除，启用即全部同步，删除源则相关节目彻底清除。
 - **播放设置**：自定义播放页与回看、时移等参数。
 - **EPG 管理**：节目单订阅与模糊识别。
 - **数据备份**：配置一键导出 / 导入，修复了导入报错问题，方便迁移与恢复。
@@ -35,7 +35,7 @@
 
 | 频道管理 | 节目分类 |
 | --- | --- |
-| ![](https://cdn.jsdelivr.net/gh/zhugehang888888-sudo/migu_video@main/docs/screenshots/03-channels.png) | ![](https://cdn.jsdelivr.net/gh/zhugehang888888-sudo/migu_video@main/docs/screenshots/04-categories.png) |
+| ![](https://cdn.jsdelivr.net/gh/zhugehang888888-sudo/migu_video@main/docs/screenshots/09-channels-migu.png) | ![](https://cdn.jsdelivr.net/gh/zhugehang888888-sudo/migu_video@main/docs/screenshots/08-categories-migu.png) |
 
 | 源管理 | 播放设置 |
 | --- | --- |
@@ -52,19 +52,19 @@
 ### 方式一：Docker Hub
 
 ```bash
-docker pull xiaoyaozhikeji/migu_video:1688-v1.2.5
+docker pull xiaoyaozhikeji/migu_video:1688-v1.2.6
 docker run -d --name migu_video -p 1688:1688 \
   -v ./data:/app/data \
-  xiaoyaozhikeji/migu_video:1688-v1.2.5
+  xiaoyaozhikeji/migu_video:1688-v1.2.6
 ```
 
 ### 方式二：GitHub Container Registry（GHCR）
 
 ```bash
-docker pull ghcr.io/zhugehang888888-sudo/migu_video:1688-v1.2.5
+docker pull ghcr.io/zhugehang888888-sudo/migu_video:1688-v1.2.6
 docker run -d --name migu_video -p 1688:1688 \
   -v ./data:/app/data \
-  ghcr.io/zhugehang888888-sudo/migu_video:1688-v1.2.5
+  ghcr.io/zhugehang888888-sudo/migu_video:1688-v1.2.6
 ```
 
 > 两个仓库均为公开，无需登录即可拉取。若在飞牛 / 群晖 NAS 上使用，直接在容器管理界面导入以上镜像，映射端口 `1688` 即可。
