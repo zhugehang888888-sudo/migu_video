@@ -47,27 +47,67 @@
 
 ## 安装
 
-两种镜像源任选其一，内容完全一致，pull 下来即可用。
+两种镜像源任选其一，内容完全一致。
 
-### 方式一：Docker Hub
+### 方式一：Docker Compose（推荐）
 
-```bash
-docker pull xiaoyaozhikeji/migu_video:1688-v1.2.6
-docker run -d --name migu_video -p 1688:1688 \
-  -v ./data:/app/data \
-  xiaoyaozhikeji/migu_video:1688-v1.2.6
+新建 `docker-compose.yml`，按你选择的镜像源二选一。
+
+**Docker Hub 源**：
+
+```yaml
+services:
+  migu_video:
+    image: xiaoyaozhikeji/migu_video:1688-v1.2.6
+    container_name: migu_video
+    restart: unless-stopped
+    ports:
+      - "1688:1688"
+    environment:
+      TZ: Asia/Shanghai
+      mport: "1688"
+      mpass: "admin123"
+      mdataDir: /iptv/data
+      mblank: "true"
+      menableMigu: "true"
+      menableBuiltInSources: "false"
+      menableBuiltInSubscriptions: "false"
+      mrateType: "2"
+    volumes:
+      - ./data:/iptv/data
 ```
 
-### 方式二：GitHub Container Registry（GHCR）
+**GHCR 源**：只需把上面 `image:` 一行改为：
+
+```yaml
+    image: ghcr.io/zhugehang888888-sudo/migu_video:1688-v1.2.6
+```
+
+其余配置完全相同。启动：
 
 ```bash
+docker compose up -d
+```
+
+升级镜像时改 `image:` 的 tag，再执行 `docker compose pull && docker compose up -d`。数据都在 `./data`，升级不丢配置。
+
+### 方式二：Docker 命令
+
+```bash
+# Docker Hub
+docker pull xiaoyaozhikeji/migu_video:1688-v1.2.6
+docker run -d --name migu_video -p 1688:1688 \
+  -v ./data:/iptv/data \
+  xiaoyaozhikeji/migu_video:1688-v1.2.6
+
+# 或 GHCR
 docker pull ghcr.io/zhugehang888888-sudo/migu_video:1688-v1.2.6
 docker run -d --name migu_video -p 1688:1688 \
-  -v ./data:/app/data \
+  -v ./data:/iptv/data \
   ghcr.io/zhugehang888888-sudo/migu_video:1688-v1.2.6
 ```
 
-> 两个仓库均为公开，无需登录即可拉取。若在飞牛 / 群晖 NAS 上使用，直接在容器管理界面导入以上镜像，映射端口 `1688` 即可。
+> 数据目录是 `/iptv/data`（不是 `/app/data`），账号、源、分组等配置都存这里，务必挂载。两个仓库均为公开，无需登录即可拉取。若在飞牛 / 群晖 NAS 上使用，直接在容器管理界面导入以上镜像，映射端口 `1688` 即可。
 
 ## 使用
 
