@@ -62,7 +62,7 @@
 ```yaml
 services:
   migu_video:
-    image: xiaoyaozhikeji/migu_video:1688-v1.2.6
+    image: xiaoyaozikeji/migu_video:1688-v1.2.6
     container_name: migu_video
     restart: unless-stopped
     ports:
@@ -99,10 +99,10 @@ docker compose up -d
 
 ```bash
 # Docker Hub
-docker pull xiaoyaozhikeji/migu_video:1688-v1.2.6
+docker pull xiaoyaozikeji/migu_video:1688-v1.2.6
 docker run -d --name migu_video -p 1688:1688 \
   -v ./data:/iptv/data \
-  xiaoyaozhikeji/migu_video:1688-v1.2.6
+  xiaoyaozikeji/migu_video:1688-v1.2.6
 
 # 或 GHCR
 docker pull ghcr.io/zhugehang888888-sudo/migu_video:1688-v1.2.6
