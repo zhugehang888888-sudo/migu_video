@@ -47,7 +47,11 @@
 
 ## 安装
 
-两种镜像源任选其一，内容完全一致。
+两种镜像源任选其一，内容完全一致。已为两种源分别准备好 compose 文件，可直接下载使用：
+
+- Docker Hub 源：[docker-compose.yml](docker-compose.yml)
+- GHCR 源：[docker-compose-ghcr.yml](docker-compose-ghcr.yml)
+
 
 ### 方式一：Docker Compose（推荐）
 
