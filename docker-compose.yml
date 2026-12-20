@@ -1,0 +1,19 @@
+services:
+  migu_video:
+    image: xiaoyaozhikeji/migu_video:1688-v1.2.6
+    container_name: migu_video
+    restart: unless-stopped
+    ports:
+      - "1688:1688"
+    environment:
+      TZ: Asia/Shanghai
+      mport: "1688"
+      mpass: "admin123"
+      mdataDir: /iptv/data
+      mblank: "true"
+      menableMigu: "true"
+      menableBuiltInSources: "false"
+      menableBuiltInSubscriptions: "false"
+      mrateType: "2"
+    volumes:
+      - ./data:/iptv/data
