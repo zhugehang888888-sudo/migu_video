@@ -8,7 +8,7 @@
 
 > 本仓库**只提供 Docker 镜像**，不公开源码。镜像基于原 IPTV 项目深度定制，重新设计管理后台、修复播放与导入问题，并针对国产 NAS（飞牛 / 群晖等）做了导入加速优化。
 
-- 镜像版本：`v1.2.6`
+- 镜像版本：`v1.2.6`（`latest` 同步指向）
 - 服务端口：`1688`
 - 管理后台：`http://<你的IP>:1688/admin`
 - 默认账号密码：`admin` / `admin123`（**登录后请立即修改**）
@@ -61,7 +61,7 @@
 ```yaml
 services:
   migu_video:
-    image: xiaoyaozikeji/migu_video:v1.2.6
+    image: xiaoyaozikeji/migu_video:latest
     container_name: migu_video
     restart: unless-stopped
     ports:
@@ -83,7 +83,7 @@ services:
 **GHCR 源**：只需把上面 `image:` 一行改为：
 
 ```yaml
-    image: ghcr.io/zhugehang888888-sudo/migu_video:v1.2.6
+    image: ghcr.io/zhugehang888888-sudo/migu_video:latest
 ```
 
 其余配置完全相同。启动：
@@ -92,22 +92,22 @@ services:
 docker compose up -d
 ```
 
-升级镜像时改 `image:` 的 tag，再执行 `docker compose pull && docker compose up -d`。数据都在 `./data`，升级不丢配置。
+升级镜像时执行 `docker compose pull && docker compose up -d` 即可（`latest` 会自动随仓库更新拉取最新版）。数据都在 `./data`，升级不丢配置。
 
 ### 方式二：Docker 命令
 
 ```bash
 # Docker Hub
-docker pull xiaoyaozikeji/migu_video:v1.2.6
+docker pull xiaoyaozikeji/migu_video:latest
 docker run -d --name migu_video -p 1688:1688 \
   -v ./data:/iptv/data \
-  xiaoyaozikeji/migu_video:v1.2.6
+  xiaoyaozikeji/migu_video:latest
 
 # 或 GHCR
-docker pull ghcr.io/zhugehang888888-sudo/migu_video:v1.2.6
+docker pull ghcr.io/zhugehang888888-sudo/migu_video:latest
 docker run -d --name migu_video -p 1688:1688 \
   -v ./data:/iptv/data \
-  ghcr.io/zhugehang888888-sudo/migu_video:v1.2.6
+  ghcr.io/zhugehang888888-sudo/migu_video:latest
 ```
 
 > 数据目录是 /iptv/data，账号、源、分组等配置都存这里，务必挂载。两个仓库均为公开，无需登录即可拉取。若在飞牛 / 群晖 NAS 上使用，直接在容器管理界面导入以上镜像，映射端口 `1688` 即可。
