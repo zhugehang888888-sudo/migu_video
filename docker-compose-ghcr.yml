@@ -1,6 +1,6 @@
 services:
   migu_video:
-    image: ghcr.io/zhugehang888888-sudo/migu_video:v1.2.6
+    image: ghcr.io/zhugehang888888-sudo/migu_video:latest
     container_name: migu_video
     restart: unless-stopped
     ports:
